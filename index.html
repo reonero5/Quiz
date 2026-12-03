@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Filipino 9 Quiz · Term 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F7FB;--card:#fff;--ink:#1D2433;--mut:#6B7385;--line:#E3E6EE;--acc:#3D5AFE;--accT:#fff;--good:#1FA971;--goodBg:#E6F6EF;--bad:#E5484D;--badBg:#FDECEC;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151C;--card:#1B2030;--ink:#ECEFF6;--mut:#99A1B5;--line:#2A3042;--acc:#7C93FF;--accT:#12151C;--good:#3CCB8E;--goodBg:#16302A;--bad:#FF7A7F;--badBg:#3A2024;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12151C;--card:#1B2030;--ink:#ECEFF6;--mut:#99A1B5;--line:#2A3042;--acc:#7C93FF;--accT:#12151C;--good:#3CCB8E;--goodBg:#16302A;--bad:#FF7A7F;--badBg:#3A2024;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Sora,system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+#app{max-width:520px;margin:0 auto;min-height:100vh}
+.c{padding:20px 18px 40px}
+.hero{text-align:center;padding-top:44px}
+h1{font-size:30px;line-height:1.15;margin:14px 0 6px;letter-spacing:-.02em}
+h2{font-size:19px;line-height:1.4;margin:18px 0 16px;font-weight:600}
+.sub,.note{color:var(--mut);font-size:14px;margin:0 0 22px}.note{font-size:12.5px;margin:14px 0 0}
+input{width:100%;font:inherit;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);margin-bottom:12px;text-align:center}
+input:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{width:100%;font:inherit;font-weight:600;padding:14px;border:0;border-radius:14px;background:var(--acc);color:var(--accT);cursor:pointer;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.ghost{font:inherit;font-size:14px;margin-top:10px;width:100%;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:transparent;color:var(--ink);cursor:pointer}
+.top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:12px 18px 8px;z-index:11}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:6px;transition:width .4s}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mut);margin-top:8px}
+.who{display:flex;align-items:center;gap:10px}
+.bub{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:14px;color:var(--mut)}
+.opts{display:grid;gap:10px}
+.o{display:flex;gap:12px;align-items:center;text-align:left;font:inherit;font-size:15px;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer;transition:transform .12s,border-color .15s}
+.o:active{transform:scale(.985)}
+.o b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--bg);color:var(--mut)}
+.o.good{border-color:var(--good);background:var(--goodBg)}.o.good b{background:var(--good);color:#fff}
+.o.bad{border-color:var(--bad);background:var(--badBg);animation:shake .4s}.o.bad b{background:var(--bad);color:#fff}
+.o.dim{opacity:.55}.o:disabled{cursor:default}
+.fb{margin-top:16px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:14.5px;animation:up .25s}
+.fb p{margin:0 0 12px}
+.big{font-size:56px;font-weight:700;letter-spacing:-.03em;margin:6px 0}
+.rv{text-align:left;margin-top:16px;font-size:14px}.rv summary{cursor:pointer;color:var(--mut)}.rv div{padding:10px 0;border-bottom:1px solid var(--line)}.rv small{color:var(--good);display:block}
+.mas .ln{fill:none;stroke:#1D2433;stroke-width:4;stroke-linecap:round}
+.mas.happy,.mas.cheer{animation:hop .5s}.mas.sad{animation:wob .5s}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.ov{position:fixed;inset:0;background:var(--bg);z-index:40;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 18px 30px}
+.ov .in{max-width:520px;margin:0 auto}
+.row{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.row .t{display:flex;justify-content:space-between;gap:8px;font-weight:600}.row .s{color:var(--mut);font-size:12.5px;margin-top:4px}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+@keyframes hop{40%{transform:translateY(-12px)}}
+@keyframes wob{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const R=[
+["Tula",1,"Ano ang EDSA People Power Revolution noong Pebrero 1986?","Mapayapang pagkilos na nagwakas sa Batas Militar","Armadong digmaan na nagsimula ng Batas Militar","Paligsahan sa pagsulat ng tula tungkol sa bayan","Kasunduan sa pangingibang-bayan ng mga Pilipino","Nagbalik ito ng kalayaan sa pamamahayag at nagbigay-daan sa mga tulang tungkol sa demokrasya at karapatang pantao."],
+["Tula",1,"Aling elemento ng tula ang tumutukoy sa bilang ng pantig sa bawat taludtod?","Sukat","Tugma","Tono","Talinghaga","Ang sukat ay ang bilang ng pantig sa bawat taludtod."],
+["Tula",1,"Ang mapanabik, mapanumbat, at makabayan ay mga halimbawa ng anong elemento ng tula?","Tono","Sukat","Tugma","Talinghaga","Ang tono ay ang damdamin o saloobin ng makata."],
+["Tula",2,"Sino ang sumulat ng tulang “Liham ni Pinay Mula sa Singapore”?","Ruth Elynia S. Mabanglo","Eros S. Atalia","Cecile Guidote-Alvarez","Marilou Diaz-Abaya","Ipinakita ni Mabanglo ang sakripisyo at pangungulila ng isang OFW."],
+["Tula",2,"Alin ang naglalarawan sa spoken word poetry ng Bagong Milenyo?","Makabagong pagbigkas ng tula na umusbong dahil sa digital media at internet","Tulang may mahigpit na sukat at tugma na isinusulat lamang sa papel","Tulang itinatanghal lamang sa lansangan noong Batas Militar","Tulang isinulat para sa mga opisyal na liham","Mas malaya ang ritmo nito at mas malapit sa karanasan ng kabataan."],
+["Tula",3,"Sa konteksto ng diaspora, ano ang sinasagisag ng “ginintuang hawla”?","Kawalan ng tunay na kalayaan sa kabila ng malaking kita sa ibang bansa","Mamahaling tirahan ng pamilya ng OFW","Gintong alahas na pasalubong sa pamilya","Kayamanang naipon ng OFW sa pag-uwi","Maganda ang kita, ngunit parang nakakulong ang OFW."],
+["Tula",3,"Ano ang sinasagisag ng “balikbayan box” sa tula ng diaspora?","Puyat, sakripisyo, at pagmamahal ng magulang na nagtatrabaho sa abroad","Karangyaan at pagyaman ng pamilya","Kawalan ng pakialam sa naiwang pamilya","Pagbabalik na hindi na muling aalis","Ito ay simbolo ng pagmamahal na kaakibat ng sakripisyo."],
+["Maikling Kuwento",1,"Anong bahagi ng banghay ang pinakamatinding bahagi ng tunggalian?","Kasukdulan","Panimula","Kakalasan","Wakas","Dito nagkakaharap ang pangunahing tauhan at ang tunggalian."],
+["Maikling Kuwento",1,"Ano ang tawag sa napakaikling salaysay na karaniwang isandaang salita hanggang isang pahina?","Dagli","Epiko","Alamat","Pabula","Ang dagli ay tinatawag ding flash fiction."],
+["Maikling Kuwento",2,"Sino ang isa sa mga nagpasikat ng dagli sa Bagong Milenyo?","Eros S. Atalia","Rory B. Quintos","Ruth Elynia S. Mabanglo","Cecile Guidote-Alvarez","Kilala siya sa “’Wag Lang Di Makaraos”."],
+["Maikling Kuwento",2,"Alin ang natatanging katangian ng dagli?","Nagsisimula sa gitna ng aksiyon at nagtatapos sa plot twist","May mahabang paglalarawan ng tagpuan sa simula","Maraming kabanata at tauhan","May sukat at tugma","Ang biglaang “kabig” ay nag-iiwan ng palaisipan."],
+["Maikling Kuwento",2,"Paano naapektuhan ng internet at social media ang mga kuwento?","Naging mas maikli, mabilis basahin, at mas malawak ang naaabot","Naging mas mahaba at mahirap unawain","Hindi na ginagamit ang banghay","Tanging mga akdang nakalimbag na lang ang binabasa","Madalas na tema nito ang buhay sa lungsod, kahirapan, at pamilya."],
+["Maikling Kuwento",3,"Bakit gumagamit ng wikang kolokyal at balbal sa kontemporaryong kuwento?","Upang maging makatotohanan ang diyalogo at masalamin ang pang-araw-araw na buhay","Upang maging pormal ang tono","Upang itago ang tunay na mensahe","Upang paikliin ang banghay","Ganito nagsasalita ang karaniwang Pilipino."],
+["Dula",1,"Ano ang tagpuan ng dula?","Panahon at pook kung saan nagaganap ang dula","Usapan ng mga tauhan","Paghaharap ng mga tauhan","Gabay sa kilos ng mga tauhan","Ang tagpuan ay isa sa mahahalagang sangkap ng dula."],
+["Dula",2,"Ano ang tungkulin ng tagubilin (stage direction)?","Gabay sa kilos, ekspresyon, at tensiyon ng mga tauhan sa entablado","Magpakilala ng may-akda","Magpaliwanag ng tema","Magtakda ng sukat ng tula","Hindi ito sinasabi ng tauhan; gabay ito sa pagtatanghal."],
+["Dula",2,"Sino ang nagtatag ng PETA (Philippine Educational Theater Association)?","Cecile Guidote-Alvarez","Marilou Diaz-Abaya","Eros S. Atalia","Rory B. Quintos","Itinataguyod ng PETA ang dulang makabayan."],
+["Dula",2,"Ano ang layunin ng dulang panlansangan?","Gisingin ang kamalayang panlipunan ng komunidad","Magpasikat ng artista","Magbenta ng tiket sa teatro","Magsanay ng pagsulat ng liham","Itinatanghal ito sa lansangan at komunidad."],
+["Dula",3,"Bakit ginagamit ang satira at katatawanan sa dula?","Upang punahin ang katiwalian at pang-aabuso sa lipunan","Upang iwasan ang mabibigat na isyu","Upang paikliin ang dula","Upang palitan ang diyalogo","Nakatutulong ito sa pagpuna sa mga mali sa lipunan."],
+["Dula",3,"Ipinakita sa isang dula na umaasa lamang sa padala ng OFW ang lahat ng naiwan sa Pilipinas. Anong estereotipo ito?","Estereotipo sa diaspora o antas ng pamumuhay","Estereotipo sa kasarian","Tunggalian ng mga tauhan","Satira ng gobyerno","Isa itong paglalahat tungkol sa mga naiwan ng OFW."],
+["Pelikula",1,"Anong shot ang nakatuon sa mukha upang ipakita ang matinding emosyon?","Close-up shot","Long shot","Low-angle shot","High-angle shot","Ang long/wide shot naman ay nagpapakita ng malawak na tagpuan."],
+["Pelikula",3,"Nais ng direktor na ipakita ang kahinaan at pang-aapi sa isang tauhan. Aling shot ang angkop?","High-angle shot","Low-angle shot","Long shot","Close-up shot","Nakatungo ang kamera sa high-angle; ang low-angle ay para sa kapangyarihan."],
+["Pelikula",2,"Ano ang ipinapahiwatig ng madilim at malamig na color grading?","Lungkot at kahirapan","Saya at tagumpay","Kapangyarihan ng pinuno","Mabilis na aksiyon","Tumutulong ang kulay na ipahayag ang damdamin ng eksena."],
+["Pelikula",2,"Tungkol saan ang pelikulang “Anak” (2000) ni Rory B. Quintos?","Sakripisyo ng inang OFW sa Hong Kong at hidwaan nila ng anak","Pakikibaka ng mga mangingisda sa karagatan","Pagbabalik ng pamilya sa probinsiya para sa pista","Kapayapaan sa pagitan ng mga pangkat","Sanhi ng hidwaan ang matagal na pagkakalayo at kakulangan sa komunikasyon."],
+["Pelikula",2,"Sino ang direktor ng “Muro-Ami” at “Bagong Buwan”?","Marilou Diaz-Abaya","Rory B. Quintos","Eros S. Atalia","Ruth Elynia S. Mabanglo","Sinusuri ng mga ito ang suliraning panlipunan, kalikasan, at kapayapaan."],
+["Pelikula",3,"Alin ang halimbawa ng diskriminasyon sa wika at rehiyon sa pelikula?","Paggawang katawa-tawa sa mga tauhang may puntong probinsiyano","Paggamit ng close-up sa mukha","Paggamit ng madilim na kulay","Mabilis na palit ng eksena","Dapat itampok ang tunay na pakikibaka ng mga Pilipino, hindi gawing katawa-tawa."],
+["Sanaysay",1,"Aling uri ng sanaysay ang seryoso, may masusing pananaliksik, at lohikal ang paglalahad?","Pormal na sanaysay","Di-pormal na sanaysay","Dagli","Resolusyon","Ang pormal na sanaysay ay tumatalakay sa seryosong paksa."],
+["Sanaysay",1,"Aling sanaysay ang magaan, personal, at tila nakikipag-usap lamang?","Di-pormal na sanaysay","Pormal na sanaysay","Liham pantanggapan","Resolusyon","Mas malapit sa mambabasa ang di-pormal na sanaysay."],
+["Sanaysay",2,"Ano ang editorial cartoon at meme?","Biswal na sining na naghahatid ng komentaryo, satira, o kritisismo sa napapanahong isyu","Mahabang pananaliksik tungkol sa kasaysayan","Opisyal na dokumento ng lupon","Tulang may sukat at tugma","Gumagamit ito ng simbolismo at pagmamalabis."],
+["Sanaysay",2,"Sa editorial cartoon, ano ang sinasagisag ng bolang bakal?","Kahirapan","Katiwalian","Kapayapaan","Pag-unlad","Ang buwayang naka-amerikana naman ay sumisimbolo sa katiwalian."],
+["Sanaysay",3,"Bakit gumagamit ng pagmamalabis (exaggeration) ang editorial cartoon?","Upang bigyang-diin ang suliranin","Upang itago ang mensahe","Upang palitan ang pananaliksik","Upang pahabain ang nilalaman","Mas kapansin-pansin ang isyu kapag pinalaki ang larawan."],
+["Sanaysay",3,"Aling kilos ang angkop sa kalayaan sa pagpapahayag sa social media?","Beripikahin ang impormasyon upang maiwasan ang fake news at paninirang-puri","Ibahagi agad ang balita kahit hindi pa tiyak","Mag-post ng kahit ano dahil malaya naman","Sumunod na lang sa kung ano ang uso","May kaakibat na pananagutan sa katotohanan ang kalayaan."],
+["Liham at Resolusyon",1,"Anong bahagi ng liham pantanggapan ang may pinagmulan ng liham, adres ng nagpadala, at petsa?","Pamuhatan","Patunguhan","Lagda","Bating pangwakas","Ang patunguhan ay para sa tatanggap ng liham."],
+["Liham at Resolusyon",1,"Ang “Mahal na Punong-guro:” ay halimbawa ng anong bahagi ng liham?","Bating panimula","Pamuhatan","Katawan","Lagda","Magalang na pagbati ito sa simula ng liham."],
+["Liham at Resolusyon",2,"Ano ang dapat laman ng katawan ng liham pantanggapan?","Malinaw at pormal na layunin, detalye, at kahilingan","Mga emoji at biro","Lagda lamang","Adres ng nagpadala lamang","Kasama rito ang petsa, oras, lugar, at paksa."],
+["Liham at Resolusyon",2,"Bakit kailangan ang pangalan at katungkulan ng lumagda sa liham?","Bilang patunay ng awtoridad","Para punuin ang pahina","Para makapili ng font","Para maging pormal ang kulay","Ito ang nagpapatunay na may karapatang magpadala ang lumagda."],
+["Liham at Resolusyon",2,"Alin ang pagkakaiba ng sulatroniko (email) sa tradisyonal na liham?","Elektroniko at mabilis maipadala sa internet ang email","Nakalimbag sa papel ang email","Hindi ito ginagamit sa pormal na komunikasyon","Walang kalakip ang email","Ang liham pantanggapan ang nakalimbag sa papel."],
+["Liham at Resolusyon",3,"Aling bahagi ng resolusyon ang nagsasaad ng tiyak na aksiyon, petsa, lugar, at mamamahala?","IPINASIYA","SAPAGKAT","Pamuhatan","Patunguhan","Ang SAPAGKAT ay naglalahad ng batayan o dahilan."],
+["Liham at Resolusyon",3,"Alin ang dapat iwasan sa opisyal na liham?","Emoji at di-pormal na kulay","Wastong palugit (margins)","Pare-parehong pormal na font","Malinis na espasyo sa pagitan ng mga talata","Pormal at maayos ang dapat na hitsura ng opisyal na liham."],
+["Logo at Letterhead",1,"Saan matatagpuan ang letterhead at ano ang laman nito?","Sa itaas ng opisyal na papel; may logo, pangalan, adres, at contact details","Sa ibaba ng liham; may lagda lamang","Sa gitna ng papel; may katawan ng liham","Sa likod ng papel; may petsa","Tinatawag din itong ulong sulat."],
+["Logo at Letterhead",2,"Anong elemento ng logo ang nagpapahiwatig ng direksiyon, galaw, at pagkakaisa?","Linya","Kulay","Espasyo","Simbolismo","Pinag-uugnay nito ang mga bahagi ng disenyo."],
+["Logo at Letterhead",2,"Anong elemento ng logo ang panlabas na balangkas gaya ng bilog o tatsulok?","Anyo (shape)","Linya","Kulay","Espasyo","Nagbibigay ito ng istruktura sa logo."],
+["Logo at Letterhead",2,"Siksikan ang logo ng samahan. Aling elemento ang dapat ayusin?","Espasyo (white space)","Simbolismo","Kulay","Anyo","Ang bakanteng bahagi ay nagpapalinaw at nag-aalis ng siksikan."],
+["Logo at Letterhead",3,"May luntiang dahon ang logo ng samahang pangkalikasan. Anong elemento ang ginamit?","Simbolismo","Linya","Espasyo","Hirarkiya","Iniuugnay ang imahen sa layunin, gaya ng aklat at pluma para sa karunungan."],
+["Logo at Letterhead",3,"Halos kalahati ng papel ang sakop ng letterhead. Ano ang suliranin?","Kulang ang espasyo para sa katawan ng liham","Masyadong maliit ang pangalan ng organisasyon","Walang logo","Hindi makikita ng tatanggap","Dapat may sapat na espasyo ang katawan ng liham."],
+["Email at Etika",1,"Ano ang dapat ipakita ng subject line ng opisyal na email?","Maikli at malinaw na buod ng layunin","Mahabang kuwento ng buong liham","Emoji at palayaw ng nagpadala","Lagda ng punong-guro","Dito unang nakikita ng tatanggap ang paksa."],
+["Email at Etika",2,"Nais mong magpadala ng hayagang kopya sa tagapayo. Anong bahagi ng email ang gagamitin?","CC (Carbon Copy)","Subject line","Attachment","Spam","Ginagamit ang CC para sa hayagang kopya."],
+["Email at Etika",2,"Anong format ng kalakip ang pinakamainam para hindi magbago ang logo, letterhead, at font?","PDF (.pdf)","Audio (.mp3)","Raw text (.txt)","Video (.mp4)","Tiyaking naka-attach ang file bago pindutin ang “Send”."],
+["Email at Etika",2,"Ano ang plahiyo sa paggawa ng logo at disenyo?","Pagkopya o pag-angkin ng disenyo ng iba nang walang pahintulot","Paggamit ng sariling ideya","Pagpapaikli ng pangalan ng samahan","Pagpili ng pormal na font","Dapat iwasan ito sa opisyal na dokumento."],
+["Email at Etika",3,"May home address at personal na cellphone number ng mga mag-aaral sa listahan na hindi naman kailangan. Ano ang gagawin?","Alisin ang pribadong impormasyon upang protektahan ang data privacy","Ipadala agad dahil opisyal naman ang email","Paliitin ang font ng impormasyon","I-post sa social media","Alisin ang pribadong datos kung hindi kailangan."],
+["Email at Etika",3,"Pagkatapos magpadala, may nakitang maling datos sa kalakip. Ano ang pinakaangkop na gawin?","Magpadala agad ng magalang na follow-up email kalakip ang naitamang dokumento","Hayaan na lang dahil naipadala na","Burahin ang account at gumawa ng bago","Hintayin na lang na magreklamo ang tatanggap","Ito ang tamang pagtutuwid ng mali."]
+];
+const Q=R.map((a,id)=>({id,tp:a[0],d:a[1],q:a[2],c:a[3],w:[a[4],a[5],a[6]],e:a[7]}));
+const $=s=>document.querySelector(s),app=$('#app'),LV=['Madali','Katamtaman','Mahirap'];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const deckOf=l=>shuf(l).map(q=>({...q,o:shuf([{t:q.c,ok:1},...q.w.map(t=>({t}))])}));
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let S={},myName='',lv={};
+
+function mascot(m,sz){
+ const hp=m==='happy'||m==='cheer';
+ const eyes=hp?'<path d="M36 54q8-10 16 0M68 54q8-10 16 0" class="ln"/>':'<g class="eyes"><circle cx="45" cy="54" r="8" fill="#1D2433"/><circle cx="75" cy="54" r="8" fill="#1D2433"/><circle cx="47.5" cy="51" r="2.6" fill="#fff"/><circle cx="77.5" cy="51" r="2.6" fill="#fff"/></g>';
+ const mouth=m==='sad'?'<path d="M50 82q10-9 20 0" class="ln"/><path d="M84 66q3 6 0 10" stroke="#6FB1FF" stroke-width="4" fill="none" stroke-linecap="round"/>':hp?'<path d="M47 72q13 15 26 0z" fill="#1D2433"/>':'<path d="M52 76q8 7 16 0" class="ln"/>';
+ const brow=m==='sad'?'<path d="M33 41l15 5M87 41l-15 5" class="ln"/>':'';
+ const sp=m==='cheer'?'<path d="M14 14l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM106 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#3D5AFE"/>':'';
+ return `<svg viewBox="0 0 120 120" width="${sz}" height="${sz}" class="mas ${m}" aria-hidden="true"><circle cx="30" cy="30" r="13" fill="#E8A92B"/><circle cx="90" cy="30" r="13" fill="#E8A92B"/><circle cx="60" cy="68" r="46" fill="#F5C242"/>${eyes}${brow}${mouth}<circle cx="31" cy="70" r="6" fill="#F08A6B" opacity=".45"/><circle cx="89" cy="70" r="6" fill="#F08A6B" opacity=".45"/>${sp}</svg>`;
+}
+
+/* confetti */
+const cv=document.createElement('canvas');cv.id='fx';document.body.appendChild(cv);const cx=cv.getContext('2d');let P=[],raf=0;
+function fit(){cv.width=innerWidth;cv.height=innerHeight}fit();addEventListener('resize',fit);
+function burst(x,y,n){if(reduce)return;const C=['#3D5AFE','#F5C242','#1FA971','#E5484D','#8E7CFF'];for(let i=0;i<n;i++){const a=Math.random()*6.28,v=3+Math.random()*6;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,l:1,c:C[i%5],s:3+Math.random()*4})}if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l>0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.25;p.l-=.02;cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.s,p.s)});raf=P.length?requestAnimationFrame(tick):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+
+/* screens */
+function start(){
+ app.innerHTML=`<section class="c hero">${mascot('idle',120)}<h1>Filipino 9<br>Term 2 Quiz</h1><p class="sub">50 tanong · 8 paksa · bago ang ayos tuwing ulit</p><input id="nm" maxlength="30" placeholder="Ang pangalan mo" autocomplete="name" aria-label="Pangalan"><button class="btn" id="go">Simulan</button><button class="ghost" id="dash" hidden>Mga sumali</button><p class="note" id="rn"></p></section>`;
+ const nm=$('#nm');nm.value=myName;
+ $('#go').onclick=()=>{myName=nm.value.trim()||'Bisita';try{localStorage.setItem('f9name',myName)}catch(e){}newRun('all')};
+ nm.onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
+ $('#dash').hidden=false;$('#dash').onclick=dash;note();
+}
+function note(){const n=$('#rn');if(n)n.textContent='Makikita ng gumawa ng quiz ang pangalan, progreso, at iskor mo.'}
+function newRun(mode){
+ const list=mode==='retry'?Q.filter(q=>S.wrong.includes(q.id)):Q;
+ S={name:myName,mode,deck:deckOf(list),i:0,score:0,streak:0,wrong:[],locked:false,first:S.first};
+ if(mode==='all')S.first=null;
+ live({n:myName,m:mode,st:'playing',p:0,s:0,tot:S.deck.length});quiz();
+}
+function quiz(){
+ const q=S.deck[S.i],n=S.deck.length;S.locked=false;
+ app.innerHTML=`<div class="top"><div class="bar"><i style="width:${S.i/n*100}%"></i></div><div class="meta"><span>${S.i+1} / ${n}</span><span id="tg"></span><span>Iskor ${S.score}</span></div></div><section class="c" style="padding-top:6px"><div class="who" id="wh">${mascot('idle',64)}<div class="bub" id="bub">Piliin ang tamang sagot.</div></div><h2 id="qt"></h2><div class="opts" id="ops"></div><div id="fb"></div></section>`;
+ $('#tg').textContent=q.tp+' · '+LV[q.d-1];$('#qt').textContent=q.q;
+ q.o.forEach((o,k)=>{const b=document.createElement('button');b.className='o';b.innerHTML='<b>'+'ABCD'[k]+'</b><span></span>';b.lastChild.textContent=o.t;b.onclick=()=>pick(k);$('#ops').appendChild(b)});
+ scrollTo(0,0);
+}
+function pick(k){
+ if(S.locked)return;S.locked=true;
+ const q=S.deck[S.i],bs=[...document.querySelectorAll('.o')],ok=!!q.o[k].ok;
+ bs.forEach((b,j)=>{b.disabled=true;if(q.o[j].ok)b.classList.add('good');else if(j===k)b.classList.add('bad');else b.classList.add('dim')});
+ if(ok){S.score++;S.streak++}else{S.streak=0;S.wrong.push(q.id)}
+ const m=ok?(S.streak>=3?'cheer':'happy'):'sad';
+ $('#wh').innerHTML=mascot(m,64)+'<div class="bub"></div>';
+ $('#wh .bub').textContent=ok?(S.streak>=3?'Sunod-sunod: '+S.streak+'!':['Tama!','Ang galing!','Sakto!'][S.i%3]):'Hindi pa tama. Basahin ang paliwanag.';
+ if(ok){const r=bs[k].getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,S.streak>=3?34:18)}
+ const last=S.i===S.deck.length-1;
+ $('#fb').innerHTML=`<div class="fb"><p id="ex"></p><button class="btn" id="nx">${last?'Tingnan ang iskor':'Susunod'}</button></div>`;
+ $('#ex').textContent=(ok?'Tama. ':'Ang tamang sagot ay '+'ABCD'[q.o.findIndex(o=>o.ok)]+'. ')+q.e;
+ $('#nx').onclick=next;$('#nx').scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});
+ live({p:S.i+1,s:S.score});
+}
+function next(){S.i++;S.i<S.deck.length?quiz():result()}
+function result(){
+ const n=S.deck.length,pc=Math.round(S.score/n*100),w=S.wrong.length;
+ const mood=pc>=80?'cheer':pc>=50?'happy':'sad';live({st:'done',p:n,s:S.score});
+ if(S.mode==='all')S.first=S.score;
+ app.innerHTML=`<section class="c hero">${mascot(mood,110)}<div class="big">${S.score}<span style="font-size:24px;color:var(--mut)"> / ${n}</span></div><p class="sub" id="msg"></p><div id="act"></div><details class="rv" id="rv" hidden><summary>Suriin ang mga mali</summary></details></section>`;
+ $('#msg').textContent=(w===0?(S.mode==='retry'?'Nakuha mo na ang lahat ng dating mali!':'Perpekto! Walang mali.'):pc>=80?'Napakahusay! ':pc>=50?'Magaling, konting aral pa. ':'Huwag susuko. Ulitin natin ang mga mali. ')+(S.mode==='retry'&&S.first!=null?' Unang iskor mo: '+S.first+' / '+Q.length+'.':'');
+ const a=$('#act');
+ if(w){const b=document.createElement('button');b.className='btn';b.textContent='Ulitin ang mali ('+w+')';b.onclick=()=>newRun('retry');a.appendChild(b)}
+ const b2=document.createElement('button');b2.className=w?'ghost':'btn';b2.textContent='Ulitin lahat (bagong ayos)';b2.onclick=()=>newRun('all');a.appendChild(b2);
+ const b3=document.createElement('button');b3.className='ghost';b3.textContent='Bumalik sa simula';b3.onclick=start;a.appendChild(b3);
+ if(w){const rv=$('#rv');rv.hidden=false;S.wrong.forEach(id=>{const q=Q[id],d=document.createElement('div'),s=document.createElement('small');d.textContent=q.q;s.textContent=q.c;d.appendChild(s);rv.appendChild(d)})}
+ if(pc>=80)setTimeout(()=>{for(let i=0;i<4;i++)burst(innerWidth*(.2+i*.2),innerHeight*.35,30)},250);
+}
+
+/* tracker (Firebase Realtime Database, REST) */
+const DB0='https://grade-9-reviewe-test-default-rtdb.asia-southeast1.firebasedatabase.app',PATH='f9k7q3x';
+const DB=(()=>{const m=location.hash.match(/db=([^&]+)/);return (m?decodeURIComponent(m[1]):DB0).replace(/\/+$/,'')})();
+const ON=()=>DB.indexOf('https://')===0;
+let ID='';try{ID=localStorage.getItem('f9id')||'';if(!ID){ID=Math.random().toString(36).slice(2,10)+Date.now().toString(36);localStorage.setItem('f9id',ID)}}catch(e){ID=Math.random().toString(36).slice(2,12)}
+let ST={att:0,best:null,last:null,joined:Date.now()};try{ST=Object.assign(ST,JSON.parse(localStorage.getItem('f9st')||'{}'))}catch(e){}
+let qq=Promise.resolve();
+function live(p){
+ lv=Object.assign(lv,p);if(!ON()||!lv.n)return;
+ const done=lv.st==='done';
+ if(done&&lv.m==='all'){ST.att++;ST.last=lv.s;ST.best=Math.max(ST.best||0,lv.s);try{localStorage.setItem('f9st',JSON.stringify(ST))}catch(e){}}
+ const o={name:String(lv.n).slice(0,40),st:done?'done':'play',q:done?lv.tot:Math.min((lv.p||0)+1,lv.tot),tot:lv.tot,s:lv.s||0,att:ST.att,joined:ST.joined,at:{'.sv':'timestamp'}};
+ if(ST.best!=null){o.best=ST.best;o.last=ST.last}
+ qq=qq.then(()=>fetch(DB+'/'+PATH+'/'+ID+'.json',{method:'PATCH',body:JSON.stringify(o)}).catch(()=>{}));
+}
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'ngayon lang':m<60?m+' min ang nakaraan':m<1440?Math.round(m/60)+' oras ang nakaraan':Math.round(m/1440)+' araw ang nakaraan'};
+function dash(){
+ const g=document.createElement('div');g.className='ov';
+ g.innerHTML='<div class="in"><button class="ghost" id="cl" style="margin:0 0 12px">Isara</button><h2 id="ct" style="margin:4px 0 8px">Mga sumali</h2><div id="gate"><input id="pw" type="password" inputmode="numeric" placeholder="Password" autocomplete="off"><button class="btn" id="pgo">Buksan</button></div><p class="note" id="pe"></p><div id="lst"></div></div>';
+ document.body.appendChild(g);let tm=0;
+ $('#cl').onclick=()=>{clearInterval(tm);g.remove()};
+ if(!ON()){$('#pe').textContent='Wala pang database link sa file na ito.';return}
+ function draw(o){
+  const l=$('#lst');l.textContent='';const now=Date.now();
+  const rows=Object.values(o||{}).sort((a,b)=>(b.at||0)-(a.at||0));
+  const isOn=r=>r.st==='play'&&now-r.at<90000;
+  $('#ct').textContent=rows.length+' ang sumali · '+rows.filter(isOn).length+' online';
+  if(!rows.length){l.textContent='Wala pang sumasagot. Ibahagi ang link para magsimula.';return}
+  rows.forEach(r=>{const d=document.createElement('div'),t=document.createElement('div'),s=document.createElement('div'),a=document.createElement('span'),b=document.createElement('span'),on=isOn(r);
+   d.className='row';t.className='t';s.className='s';a.textContent=(on?'● ':'')+(r.name||'Bisita');
+   b.textContent=r.st==='done'?(r.s+' / '+r.tot):'Iskor '+r.s;t.append(a,b);
+   s.textContent=(r.st==='done'?'Tapos na':'Nasa tanong '+r.q+' / '+r.tot)+(r.best!=null?' · Pinakamataas '+r.best:'')+(r.att?' · '+r.att+' beses':'')+' · '+(on?'online ngayon':ago(r.at||0));
+   d.append(t,s);l.appendChild(d)});
+ }
+ async function load(){
+  try{const r=await fetch(DB+'/'+PATH+'.json',{cache:'no-store'});if(!r.ok)throw 0;$('#pe').textContent='';draw(await r.json());return true}
+  catch(e){$('#pe').textContent='Hindi mabasa ang database. Suriin ang link at rules.';return false}
+ }
+ const go=async()=>{if($('#pw').value!=='132132'){$('#pe').textContent='Mali ang password.';return}$('#gate').hidden=true;await load();tm=setInterval(load,5000)};
+ $('#pgo').onclick=go;$('#pw').onkeydown=e=>{if(e.key==='Enter')go()};$('#pw').focus();
+}
+
+/* init */
+try{myName=localStorage.getItem('f9name')||''}catch(e){}
+start();
+addEventListener('keydown',e=>{if(!S.deck||!S.deck.length||!$('.o'))return;const k='abcd'.indexOf(e.key.toLowerCase());if(k>-1&&e.key.length===1)pick(k);else if(e.key==='Enter'&&S.locked&&$('#nx'))next()});
+</script>
+</body>
+</html>
